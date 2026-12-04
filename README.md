@@ -16,7 +16,7 @@ This repository provides the reference implementation of **Kernel Level–Set Re
 
 **What the controlled study finds**:
 
-Under a fixed evaluation budget and a same-budget ablation, the learned surrogate geometry does **not** beat simple opposition reflection on CEC2017: the surrogate gradient is near-random there (though accurate on smooth analytic functions), and the measured benefit traces to the stall-triggered **opposition** component rather than the geometry. Opposition reflection also outranks population restart and a diversity-preserving move under a matched budget. KLSR therefore doubles as a reusable diagnostic for testing when a local surrogate can guide escape from stagnation.
+Under a fixed evaluation budget and a same-budget ablation, the learned surrogate geometry does **not** beat simple opposition reflection on CEC2017: the surrogate gradient is near-random there (though accurate on smooth analytic functions), and the measured benefit traces to the stall-triggered **opposition** component rather than the geometry. A cross-surrogate check shows this is not specific to the chosen model — a random-feature ridge, a local quadratic, and a Gaussian process all recover the gradient direction on well-placed designs yet all collapse to the random level under the operator's own sampling conditions, so the limiting factor is the realized **sampling regime** (fitting at the converged incumbent on a scattered archive), not the surrogate model class. Under a matched budget, stall-triggered opposition reflection ranks first among the stagnation remedies tested — significantly ahead of uniform restart, quasi-opposition learning, and a diversity-preserving move — and is statistically **on par with** an informed restart around the current best (it does not dominate every mechanism). KLSR therefore doubles as a reusable diagnostic for testing when a local surrogate can guide escape from stagnation.
 
 ---
 
@@ -132,3 +132,21 @@ Sensitivity / comparison pipeline scripts:
 - `S8_export_table_compare.m`: export comparison table.
 - `S9_stats_friedman_compare.m`: Friedman test for comparison.
 - `S10_stats_cliffs_compare.m`: Cliff’s delta effect size stats.
+
+Round-2 ablation & diagnostic scripts (reviewer-requested analyses):
+
+- `S11_run_ablation.m`, `S12_ablation_stats.m`: same-budget geometry/component ablation (anchor vs full operator vs surrogate-only) and its mean-rank + Wilcoxon signed-rank statistics.
+- `S13_run_salvage.m`, `S16_where_geometry_helps.m`, `S17_sampling_sweep.m`: isolate whether the surrogate level-set geometry can add value, where (if anywhere) it helps, and the effect of the sampling design.
+- `S14_grad_accuracy.m`, `S15_ideal_grad.m`: surrogate-vs-true gradient direction accuracy `cos(∇f, ∇f̂)` vs in-sample R², measured under operator conditions and under ideal well-placed designs.
+- `S23_stagnation_compare.m`, `S30_stagnation_broad.m`, `S30_resume.m`: matched-budget comparison of stall-triggered opposition reflection against other stagnation remedies (uniform restart, informed restart, quasi-opposition, diversity move).
+- `S24_convergence.m`, `S26_convergence_timing.m`: median best-so-far convergence curves and the wall-clock timing/overhead of successful operator calls.
+- `S25_trigger_accept.m`: trigger-rule and acceptance-rule ablation for the effective operator.
+- `S27_cross_surrogate.m`, `S28_cross_surrogate_real.m`, `KLSR_crossfit.m`, `run_cross_diag.m`: cross-surrogate diagnostic — fit a random-feature ridge, a local quadratic, and a Gaussian process on identical designs, under an ideal regime and the operator's own sampling regime.
+- `S29_order_boundary.m`: candidate-evaluation order (anchor-first vs mirror-first) and boundary-handling (projection vs reflection) ablation.
+- `S31_surrogate_sensitivity.m`: sensitivity to the surrogate-specific hyper-parameters (feature count, ridge λ, bandwidth, R² gate).
+- `S32_archive_dispersion.m`, `S33_r2_vs_cos.m`: relate the picked local design's dispersion, and the in-sample R², to gradient-direction accuracy.
+- `CSO_MECH.m`: CSO host with pluggable structural-injection mechanisms (used by the stagnation comparison).
+- `DE_SAEA.m`: DE with surrogate-assisted screening under an expensive (small-FE) budget, as a surrogate-assisted baseline.
+- `run_round2_batch.m`: serial driver that runs the remaining round-2 experiments with incremental saves.
+
+> Heavy result data and application bundles (CEC2017 raw `.mat`, UAV/SVM/feature-selection code and datasets, manuscript and response files) are intentionally excluded from version control via `.gitignore` and are distributed as tagged release assets instead.
