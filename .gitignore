@@ -26,8 +26,8 @@ KLSR_highlights.pdf
 # --- Zip archives ---
 *.zip
 
-# --- Application bundle + heavy result data (ship via Release assets, not git) ---
-KLSR_applications_1dcab82/
+# --- Heavy result data (ship via Release assets, not git) ---
+# NOTE: applications/ IS tracked (cleaned code + datasets for the public release).
 results_ablation/
 png/
 results_compare/
@@ -43,3 +43,6 @@ results_sens_tau_p0/
 
 # --- OS cruft ---
 .DS_Store
+
+# --- Local recovery backup (safe to delete once verified) ---
+_RECOVERED/
