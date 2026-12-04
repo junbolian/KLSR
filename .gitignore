@@ -1,3 +1,45 @@
+# ============================================================
+#  KLSR repository .gitignore
+#  Keeps confidential, heavy, and build-only files OUT of git.
+#  NOTE: this does NOT untrack files already committed; it only
+#  stops NEW untracked files (and `git add -A`) from sweeping them in.
+# ============================================================
+
+# --- CONFIDENTIAL: peer-review material — never commit/publish ---
+ASOC-*-reviews/
+ASOC-*-reviews.zip
+
+# --- Manuscript & response bundles (not part of the code release) ---
+Updated_manuscript_polished/
+Response_polished/
+paper.tex
+paper.pdf
+paper.abs
+respond.tex
+respond.pdf
+respond_round2.tex
+respond_round2.pdf
+respond_KLSR.tex
+respond_KLSR.pdf
+KLSR_highlights.pdf
+
+# --- Zip archives ---
+*.zip
+
+# --- Application bundle + heavy result data (ship via Release assets, not git) ---
+KLSR_applications_1dcab82/
+results_ablation/
 png/
 results_compare/
 results_sens_tau_p0/
+
+# --- LaTeX / build artifacts ---
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.synctex.gz
+
+# --- OS cruft ---
+.DS_Store
